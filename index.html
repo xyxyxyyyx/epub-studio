@@ -98,10 +98,124 @@
 
                     <div class="form-group">
                         <label for="cover-text-input">Text content</label>
-
+                    
                         <textarea id="cover-text-input"
-                                rows="3"
-                                spellcheck="false">Your book title</textarea>
+                                  rows="3"
+                                  spellcheck="false">Your book title</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="font-family">Font family</label>
+
+                        <select id="font-family">
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Garamond, serif">Garamond</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="font-size">
+                            Font size: <span id="font-size-value">32</span>px
+                        </label>
+
+                        <input type="range" id="font-size"
+                            min="8" max="80" value="32">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Font style</label>
+
+                        <div class="format-controls">
+                            <button type="button" id="bold-button"
+                                    class="format-button" aria-pressed="false">
+                                <strong>B</strong>
+                            </button>
+
+                            <button type="button" id="italic-button"
+                                    class="format-button" aria-pressed="false">
+                                <em>I</em>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="font-color">Font color</label>
+
+                        <div class="color-controls">
+                            <input type="color" id="font-color" value="#ffffff">
+
+                            <input type="text" id="font-hex"
+                                value="#ffffff" maxlength="7"
+                                spellcheck="false"
+                                aria-describedby="font-hex-error">
+                        </div>
+
+                        <span id="font-hex-error" class="error-message"
+                            aria-live="polite" hidden>
+                         Enter a valid HEX color (e.g. #FF5733).
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Text alignment</label>
+
+                        <div class="format-controls">
+                            <button type="button" class="format-button alignment-button"
+                                    data-align="left" aria-label="Align left"
+                                    aria-pressed="false">
+                                ≡
+                            </button>
+
+                            <button type="button" class="format-button alignment-button"
+                                    data-align="center" aria-label="Align center"
+                                    aria-pressed="false">
+                                ≡
+                            </button>
+
+                            <button type="button" class="format-button alignment-button"
+                                    data-align="right" aria-label="Align right"
+                                    aria-pressed="false">
+                                ≡
+                                </button>
+
+                            <button type="button" class="format-button alignment-button"
+                                    data-align="justify" aria-label="Justify"
+                                    aria-pressed="false">
+                                ≡
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="text-x">
+                            Horizontal position: <span id="text-x-value">10</span>%
+                        </label>
+
+                        <input type="range" id="text-x"
+                            min="0" max="100" value="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="text-y">
+                            Vertical position: <span id="text-y-value">30</span>%
+                        </label>
+
+                        <input type="range" id="text-y"
+                            min="0" max="100" value="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="text-width">
+                            Text box width: <span id="text-width-value">80</span>%
+                        </label>
+
+                        <input type="range" id="text-width"
+                            min="10" max="100" value="80">
                     </div>
                 </section>
             </aside>

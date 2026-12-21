@@ -33,3 +33,16 @@ function getCoverText(target) {
 
     return element.textContent;
 }
+
+
+function setCoverTextStyle(target, property, value) {
+    const element = getCoverTextElement(target);
+
+    element.style[property] = value;
+}
+
+function getCoverTextStyle(target, property) {
+    const element = getCoverTextElement(target);
+
+    return window.getComputedStyle(element)[property];
+}
