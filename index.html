@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EPUB Studio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/cover.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>EPUB Studio</h1>
+        <p>Your story. Your style. Your book.</p>
+    </header>
+
+    <main>
+
+        <!-- EPUB import -->
+        <section id="import-section">
+            <h2>Open your book</h2>
+
+            <p>Upload an existing EPUB to get started.</p>
+
+            <input type="file" id="epub-input" accept=".epub">
+        </section>
+
+        <!-- Main editor -->
+        <section class="editor-layout">
+
+            <!-- Left: editing controls -->
+            <aside class="editor-controls">
+                <h2>Customize your book</h2>
+
+                <section id="metadata-section">
+                    <h3>Book information</h3>
+                </section>
+
+                
+                <section id="background-section">
+                    <h3>Background</h3>
+
+                    <div class="form-group">
+                        <label for="background-color">Background color</label>
+
+                        <div class="color-controls">
+                            <input type="color" id="background-color" value="#20382e">
+
+                            <input type="text" id="background-hex"
+                                value="#20382e" maxlength="7"
+                                spellcheck="false"
+                                aria-describedby="hex-error">
+                        </div>
+
+                        <span id="hex-error" class="error-message"
+                            aria-live="polite" hidden>
+                            Enter a valid HEX color (e.g. #FF5733).
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="background-image">Background image</label>
+
+                        <input type="file" id="background-image"
+                            accept="image/png,image/jpeg" hidden>
+
+                        <div class="file-controls">
+                            <button type="button" id="choose-image">
+                                Choose image
+                            </button>
+
+                            <span id="image-filename">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <button id="remove-image" type="button">
+                        Remove image
+                    </button>
+                </section>
+
+                <section id="text-section">
+                    <h3>Text formatting</h3>
+
+                    <div class="form-group">
+                        <label for="text-target">Text element</label>
+
+                        <select id="text-target">
+                            <option value="title">Title</option>
+                            <option value="subtitle">Subtitle</option>
+                            <option value="author">Author</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cover-text-input">Text content</label>
+
+                        <textarea id="cover-text-input"
+                                rows="3"
+                                spellcheck="false">Your book title</textarea>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Right: live preview -->
+            <section class="preview-section">
+                <h2>Preview</h2>
+
+                <div id="cover-preview">
+                    <div id="cover-title" class="cover-text">
+                        Your book title
+                    </div>
+                
+                    <div id="cover-subtitle" class="cover-text">
+                        Your subtitle
+                    </div>
+                
+                    <div id="cover-author" class="cover-text">
+                        Author name
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- Export -->
+        <section id="export-section">
+            <button id="export-button" disabled>
+                Download EPUB
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Free. Private. Made for book lovers.</p>
+    </footer>
+
+</body>
+</html>

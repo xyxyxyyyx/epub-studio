@@ -1,0 +1,12 @@
+# Private test novels
+tests/*.epub
+
+# Personal ebook files
+*.epub
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
