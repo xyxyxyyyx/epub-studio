@@ -344,6 +344,27 @@ button:disabled {
     text-align: center;
 }
 
+#epub-filename {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+#choose-epub {
+    flex-shrink: 0;
+}
+
+#epub-status {
+    font-size: 14px;
+}
+
+#epub-status.error {
+    color: #c62828;
+}
+
+#epub-status.success {
+    color: #287a48;
+}
 
 /* ==============================
    Mobile responsiveness

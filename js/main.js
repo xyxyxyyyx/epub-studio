@@ -25,7 +25,13 @@ const textXValue = document.getElementById("text-x-value");
 const textYValue = document.getElementById("text-y-value");
 const textWidthValue = document.getElementById("text-width-value");
 
+const epubInput = document.getElementById("epub-input");
+const chooseEpubButton = document.getElementById("choose-epub");
+const epubFilename = document.getElementById("epub-filename");
+const epubStatus = document.getElementById("epub-status");
+
 let currentImageUrl = null;
+let currentBook = null;
 
 // Background color picker
 colorPicker.addEventListener("input", function () {
@@ -342,6 +348,49 @@ function getCoverPercentage(target, property, dimension) {
         ? Math.round(pixels / total * 100)
         : 0;
 }
+
+// Open EPUB file picker
+chooseEpubButton.addEventListener("click", function () {
+    epubInput.click();
+});
+
+// Import selected EPUB
+epubInput.addEventListener("change", async function () {
+    const file = epubInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    currentBook = null;
+
+    epubFilename.textContent = file.name;
+    epubStatus.textContent = "Reading your book...";
+    epubStatus.className = "";
+
+    chooseEpubButton.disabled = true;
+
+    try {
+        currentBook = await importEpub(file);
+
+        epubStatus.textContent = "EPUB imported successfully!";
+        epubStatus.className = "success";
+
+        console.log("Imported book:", currentBook);
+        console.log("Metadata:", currentBook.metadata);
+        console.log("Package path:", currentBook.opfPath);
+
+    } catch (error) {
+        epubStatus.textContent = error.message;
+        epubStatus.className = "error";
+
+        console.error(error);
+
+    } finally {
+        chooseEpubButton.disabled = false;
+        epubInput.value = "";
+    }
+});
 
 // Synchronize initial text
 syncTextControls();

@@ -8,7 +8,10 @@
     <title>EPUB Studio</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <script src="lib/jszip.min.js" defer></script>
     <script src="js/cover.js" defer></script>
+    <script src="js/epub.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -27,7 +30,18 @@
 
             <p>Upload an existing EPUB to get started.</p>
 
-            <input type="file" id="epub-input" accept=".epub">
+            <input type="file" id="epub-input"
+                accept=".epub,application/epub+zip" hidden>
+
+            <div class="file-controls">
+                <button type="button" id="choose-epub">
+                    Choose EPUB
+                </button>
+
+                <span id="epub-filename">No file chosen</span>
+            </div>
+
+            <p id="epub-status" role="status"></p>
         </section>
 
         <!-- Main editor -->
@@ -225,11 +239,9 @@
                 <h2>Preview</h2>
 
                 <div id="cover-preview">
-                    <div id="cover-preview">
-                        <div id="cover-title" class="cover-text">Your book title</div>
-                        <div id="cover-subtitle" class="cover-text">Your subtitle</div>
-                        <div id="cover-author" class="cover-text">Author name</div>
-                    </div>
+                    <div id="cover-title" class="cover-text">Your book title</div>
+                    <div id="cover-subtitle" class="cover-text">Your subtitle</div>
+                    <div id="cover-author" class="cover-text">Author name</div>
                 </div>
             </section>
 
