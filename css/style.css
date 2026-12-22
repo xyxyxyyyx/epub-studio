@@ -1,7 +1,9 @@
 
-/* General website styling */
+/* ==============================
+   General website styling
+   ============================== */
 
-* {
+   * {
     box-sizing: border-box;
 }
 
@@ -24,17 +26,30 @@ main {
     padding: 24px;
 }
 
-/* EPUB import */
+footer {
+    text-align: center;
+    padding: 24px;
+}
+
+
+/* ==============================
+   EPUB import
+   ============================== */
 
 #import-section {
     margin-bottom: 24px;
 }
 
-/* Main editor layout */
+
+/* ==============================
+   Main editor layout
+   ============================== */
 
 .editor-layout {
     display: flex;
     gap: 24px;
+    align-items: stretch;
+    height: 75vh;
 }
 
 .editor-controls {
@@ -42,6 +57,9 @@ main {
     background-color: white;
     padding: 24px;
     border-radius: 8px;
+
+    overflow-y: auto;
+    min-width: 0;
 }
 
 .preview-section {
@@ -50,137 +68,44 @@ main {
     padding: 24px;
     border-radius: 8px;
     text-align: center;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-/* Book cover */
+
+/* ==============================
+   Book cover preview
+   ============================== */
 
 #cover-preview {
-    width: 100%;
-    max-width: 320px;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 480px;
+    min-height: 0;
+    flex-shrink: 1;
     aspect-ratio: 2 / 3;
     margin: auto;
 
     background-color: #20382e;
     color: #ffffff;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Export */
-
-#export-section {
-    margin-top: 24px;
-    text-align: center;
-}
-
-button {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 6px;
-    background-color: #20382e;
-    color: white;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-footer {
-    text-align: center;
-    padding: 24px;
-}
-
-/* Basic mobile responsiveness */
-
-@media (max-width: 768px) {
-    .editor-layout {
-        flex-direction: column;
-    }
-}
-
-
-/* Background editor */
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 16px;
-}
-
-.color-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-#background-color,
-#font-color {
-    width: 45px;
-    height: 35px;
-    cursor: pointer;
-}
-
-#background-hex,
-#font-hex {
-    width: 100px;
-    padding: 8px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-}
-
-#background-image {
-    max-width: 100%;
-}
-
-#cover-preview {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-}
 
-.file-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-#image-filename {
-    font-size: 14px;
-    overflow-wrap: anywhere;
-    min-width: 0;
-}
-
-#choose-image {
-    flex-shrink: 0;
-}
-
-/* Input validation */
-
-.error-message {
-    color: #c62828;
-    font-size: 13px;
-}
-
-#background-hex.invalid,
-#font-hex.invalid {
-    border: 1px solid #c62828;
-    background-color: #fff5f5;
-}
-
-
-/* Cover text elements */
-
-#cover-preview {
     position: relative;
     overflow: hidden;
     display: block;
 }
+
+
+/* ==============================
+   Cover text elements
+   ============================== */
 
 .cover-text {
     position: absolute;
@@ -209,10 +134,40 @@ footer {
     font-size: 16px;
 }
 
-/* Text editor controls */
+
+/* ==============================
+   General buttons
+   ============================== */
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #20382e;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   General form controls
+   ============================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
 
 #text-target,
-#cover-text-input {
+#cover-text-input,
+#font-family {
     width: 100%;
     padding: 8px;
     border: 1px solid #cccccc;
@@ -226,21 +181,76 @@ footer {
 }
 
 
-/* Font formatting controls */
+/* ==============================
+   Color controls
+   ============================== */
 
-#font-family {
-    width: 100%;
+.color-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#background-color,
+#font-color {
+    width: 45px;
+    height: 35px;
+    cursor: pointer;
+}
+
+#background-hex,
+#font-hex {
+    width: 100px;
     padding: 8px;
     border: 1px solid #cccccc;
     border-radius: 4px;
-    font-size: 14px;
 }
 
-#font-size {
-    width: 100%;
-    accent-color: #20382e;
-    cursor: pointer;
+
+/* ==============================
+   Background image controls
+   ============================== */
+
+#background-image {
+    max-width: 100%;
 }
+
+.file-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#image-filename {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+#choose-image {
+    flex-shrink: 0;
+}
+
+
+/* ==============================
+   Input validation
+   ============================== */
+
+.error-message {
+    color: #c62828;
+    font-size: 13px;
+}
+
+#background-hex.invalid,
+#font-hex.invalid {
+    border: 1px solid #c62828;
+    background-color: #fff5f5;
+}
+
+
+/* ==============================
+   Font formatting controls
+   ============================== */
 
 .format-controls {
     display: flex;
@@ -264,8 +274,12 @@ footer {
     border-color: #20382e;
 }
 
-/* Positioning controls */
 
+/* ==============================
+   Slider controls
+   ============================== */
+
+#font-size,
 #text-x,
 #text-y,
 #text-width {
@@ -274,7 +288,10 @@ footer {
     cursor: pointer;
 }
 
-/* Alignment icons */
+
+/* ==============================
+   Alignment icons
+   ============================== */
 
 .alignment-button {
     display: flex;
@@ -315,4 +332,45 @@ footer {
 
 .alignment-button[data-align="justify"]::after {
     width: 100%;
+}
+
+
+/* ==============================
+   EPUB export
+   ============================== */
+
+#export-section {
+    margin-top: 24px;
+    text-align: center;
+}
+
+
+/* ==============================
+   Mobile responsiveness
+   ============================== */
+
+   @media (max-width: 768px) {
+    .editor-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .editor-controls,
+    .preview-section {
+        width: 100%;
+    }
+
+    .editor-controls {
+        overflow-y: visible;
+    }
+
+    .preview-section {
+        order: -1;
+    }
+
+    #cover-preview {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+    }
 }
