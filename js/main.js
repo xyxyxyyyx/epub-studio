@@ -30,6 +30,10 @@ const chooseEpubButton = document.getElementById("choose-epub");
 const epubFilename = document.getElementById("epub-filename");
 const epubStatus = document.getElementById("epub-status");
 
+const bookTitle = document.getElementById("book-title");
+const bookAuthor = document.getElementById("book-author");
+const bookPublisher = document.getElementById("book-publisher");
+
 let currentImageUrl = null;
 let currentBook = null;
 
@@ -364,6 +368,12 @@ epubInput.addEventListener("change", async function () {
 
     currentBook = null;
 
+    setMetadataEnabled(false);
+
+    bookTitle.value = "";
+    bookAuthor.value = "";
+    bookPublisher.value = "";
+
     epubFilename.textContent = file.name;
     epubStatus.textContent = "Reading your book...";
     epubStatus.className = "";
@@ -373,6 +383,9 @@ epubInput.addEventListener("change", async function () {
     try {
         currentBook = await importEpub(file);
 
+        syncBookMetadata();
+        setMetadataEnabled(true);
+
         epubStatus.textContent = "EPUB imported successfully!";
         epubStatus.className = "success";
 
@@ -381,6 +394,9 @@ epubInput.addEventListener("change", async function () {
         console.log("Package path:", currentBook.opfPath);
 
     } catch (error) {
+        currentBook = null;
+        setMetadataEnabled(false);
+
         epubStatus.textContent = error.message;
         epubStatus.className = "error";
 
@@ -392,5 +408,196 @@ epubInput.addEventListener("change", async function () {
     }
 });
 
-// Synchronize initial text
+// Synchronize book metadata
+function syncBookMetadata() {
+    bookTitle.value = currentBook.metadata.title;
+    bookAuthor.value = currentBook.metadata.author;
+    bookPublisher.value = currentBook.metadata.publisher;
+}
+
+// Edit book title
+bookTitle.addEventListener("input", function () {
+    if (currentBook === null) {
+        return;
+    }
+
+    currentBook.metadata.title = bookTitle.value;
+});
+
+// Edit book author
+bookAuthor.addEventListener("input", function () {
+    if (currentBook === null) {
+        return;
+    }
+
+    currentBook.metadata.author = bookAuthor.value;
+});
+
+// Edit book publisher
+bookPublisher.addEventListener("input", function () {
+    if (currentBook === null) {
+        return;
+    }
+
+    currentBook.metadata.publisher = bookPublisher.value;
+});
+
+// Enable or disable metadata fields
+function setMetadataEnabled(enabled) {
+    bookTitle.disabled = !enabled;
+    bookAuthor.disabled = !enabled;
+    bookPublisher.disabled = !enabled;
+}
+
+// Initialize editor controls
 syncTextControls();
+setMetadataEnabled(false);
+
+// ==============================
+// Interior page editor
+// ==============================
+
+const includeTitlePage = document.getElementById(
+    "include-title-page"
+);
+
+const includeExtraPage = document.getElementById(
+    "include-extra-page"
+);
+
+const pageTarget = document.getElementById("page-target");
+const pageContent = document.getElementById("page-content");
+const pageFont = document.getElementById("page-font");
+const pageSize = document.getElementById("page-size");
+const pageAlignment = document.getElementById("page-alignment");
+const pageBold = document.getElementById("page-bold");
+const pageItalic = document.getElementById("page-italic");
+
+
+// Enable or disable title page
+includeTitlePage.addEventListener("change", function () {
+    setInteriorPageProperty(
+        "title",
+        "enabled",
+        includeTitlePage.checked
+    );
+});
+
+
+// Enable or disable additional page
+includeExtraPage.addEventListener("change", function () {
+    setInteriorPageProperty(
+        "extra",
+        "enabled",
+        includeExtraPage.checked
+    );
+});
+
+
+// Switch between pages
+pageTarget.addEventListener("change", syncPageControls);
+
+
+// Update selected page
+function updateSelectedPage(property, value) {
+    const target = pageTarget.value;
+
+    setInteriorPageProperty(target, property, value);
+    renderInteriorPage(target);
+}
+
+
+// Edit page content
+pageContent.addEventListener("input", function () {
+    updateSelectedPage("content", pageContent.value);
+});
+
+
+// Font family
+pageFont.addEventListener("change", function () {
+    updateSelectedPage("fontFamily", pageFont.value);
+});
+
+
+// Font size
+pageSize.addEventListener("change", function () {
+    updateSelectedPage("fontSize", pageSize.value);
+});
+
+
+// Alignment
+pageAlignment.addEventListener("change", function () {
+    updateSelectedPage("alignment", pageAlignment.value);
+});
+
+
+// Bold
+pageBold.addEventListener("click", function () {
+    const page = getInteriorPage(pageTarget.value);
+
+    updateSelectedPage("bold", !page.bold);
+
+    updateFormatButton(pageBold, page.bold);
+});
+
+
+// Italic
+pageItalic.addEventListener("click", function () {
+    const page = getInteriorPage(pageTarget.value);
+
+    updateSelectedPage("italic", !page.italic);
+
+    updateFormatButton(pageItalic, page.italic);
+});
+
+
+// Synchronize page controls
+function syncPageControls() {
+    const target = pageTarget.value;
+    const page = getInteriorPage(target);
+
+    pageContent.value = page.content;
+    pageFont.value = page.fontFamily;
+    pageSize.value = page.fontSize;
+    pageAlignment.value = page.alignment;
+
+    updateFormatButton(pageBold, page.bold);
+    updateFormatButton(pageItalic, page.italic);
+
+    renderInteriorPage(target);
+}
+
+
+// Initialize interior editor
+includeTitlePage.checked = interiorPages.title.enabled;
+includeExtraPage.checked = interiorPages.extra.enabled;
+
+syncPageControls();
+
+// Editor tab switching
+
+const coverTab = document.getElementById("cover-tab");
+const interiorTab = document.getElementById("interior-tab");
+
+const coverEditor = document.getElementById("cover-editor");
+const interiorEditor = document.getElementById("interior-section");
+
+function switchEditor(target) {
+    const showCover = target === "cover";
+
+    coverEditor.hidden = !showCover;
+    interiorEditor.hidden = showCover;
+
+    updateFormatButton(coverTab, showCover);
+    updateFormatButton(interiorTab, !showCover);
+}
+
+coverTab.addEventListener("click", function () {
+    switchEditor("cover");
+});
+
+interiorTab.addEventListener("click", function () {
+    switchEditor("interior");
+});
+
+switchEditor("cover");

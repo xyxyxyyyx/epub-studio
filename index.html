@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +11,7 @@
     <script src="lib/jszip.min.js" defer></script>
     <script src="js/cover.js" defer></script>
     <script src="js/epub.js" defer></script>
+    <script src="js/pages.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -44,15 +44,57 @@
             <p id="epub-status" role="status"></p>
         </section>
 
+        <!-- Editor tabs -->
+        <div class="editor-tabs">
+            <button type="button" id="cover-tab"
+                    class="editor-tab active" aria-pressed="true">
+                Customize cover
+            </button>
+            <button type="button" id="interior-tab"
+                    class="editor-tab" aria-pressed="false">
+                Customize interior pages
+            </button>
+        </div>
+
         <!-- Main editor -->
-        <section class="editor-layout">
+        <section class="editor-layout" id="cover-editor">
 
             <!-- Left: editing controls -->
             <aside class="editor-controls">
                 <h2>Customize your book</h2>
 
                 <section id="metadata-section">
-                    <h3>Book information</h3>
+                    <h3>Book information </h3>
+
+                    <div class="form-group">
+                        <label for="book-title">Book title</label>
+                        <input type="text" id="book-title"
+                            placeholder="Enter book title"
+                            spellcheck="false">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-author">Author</label>
+                        <input type="text" id="book-author"
+                            placeholder="Enter author name"
+                            spellcheck="false">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-publisher">Publisher (optional)</label>
+                        <input type="text" id="book-publisher"
+                            placeholder="Enter publisher name"
+                            spellcheck="false">
+                    </div>
+
+                    <p class="field-hint">
+                        This information is used by ebook reading apps.
+                        It can be different from your cover text.
+                    </p>
+
+                    <p class="field-hint">
+                        BOOK COVER EDITOR IS BELOW
+                    </p>
                 </section>
 
                 
@@ -233,6 +275,7 @@
                     </div>
                 </section>
             </aside>
+            
 
             <!-- Right: live preview -->
             <section class="preview-section">
@@ -245,6 +288,107 @@
                 </div>
             </section>
 
+        </section>
+
+        <section id="interior-section" hidden>
+            <h2>Customize interior pages</h2>
+
+            <div class="interior-layout">
+
+                <div class="interior-controls">
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="include-title-page">
+                            Include a title page
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="include-extra-page">
+                            Include an additional page
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="page-target">Page to customize</label>
+
+                        <select id="page-target">
+                            <option value="title">Title page</option>
+                            <option value="extra">Additional page</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="page-content">Page content</label>
+
+                        <textarea id="page-content"
+                                  rows="8"
+                                  spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="page-font">Font family</label>
+
+                        <select id="page-font">
+                            <option value="serif">Serif</option>
+                            <option value="sans-serif">Sans-serif</option>
+                            <option value="monospace">Monospace</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="page-size">Font size</label>
+
+                        <select id="page-size">
+                            <option value="1">Normal</option>
+                            <option value="1.25">Medium</option>
+                            <option value="1.5">Large</option>
+                            <option value="2">Extra large</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="page-alignment">Text alignment</label>
+
+                        <select id="page-alignment">
+                            <option value="left">Left</option>
+                            <option value="center">Center</option>
+                            <option value="right">Right</option>
+                            <option value="justify">Justify</option>
+                        </select>
+                    </div>
+
+                    <div class="format-controls">
+                        <button type="button"
+                                id="page-bold"
+                                class="format-button"
+                                aria-pressed="false">
+                            <strong>B</strong>
+                        </button>
+
+                        <button type="button"
+                                id="page-italic"
+                                class="format-button"
+                                aria-pressed="false">
+                            <em>I</em>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="interior-preview-section">
+                    <h3>Page preview</h3>
+
+                    <div id="interior-preview"></div>
+
+                    <p class="field-hint">
+                        Appearance may vary between ebook reading apps.
+                    </p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Export -->
