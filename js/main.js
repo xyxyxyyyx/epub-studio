@@ -367,6 +367,8 @@ epubInput.addEventListener("change", async function () {
     }
 
     currentBook = null;
+    exportButton.disabled = true;
+    exportStatus.textContent = "";
 
     setMetadataEnabled(false);
 
@@ -385,6 +387,7 @@ epubInput.addEventListener("change", async function () {
 
         syncBookMetadata();
         setMetadataEnabled(true);
+        exportButton.disabled = false;
 
         epubStatus.textContent = "EPUB imported successfully!";
         epubStatus.className = "success";
@@ -401,6 +404,7 @@ epubInput.addEventListener("change", async function () {
         epubStatus.className = "error";
 
         console.error(error);
+        exportButton.disabled = true;
 
     } finally {
         chooseEpubButton.disabled = false;
@@ -601,3 +605,98 @@ interiorTab.addEventListener("click", function () {
 });
 
 switchEditor("cover");
+
+// ==============================
+// EPUB download
+// ==============================
+
+const exportButton = document.getElementById("export-button");
+const exportStatus = document.getElementById("export-status");
+
+let isExporting = false;
+
+
+// Download a generated EPUB
+function downloadEpub(blob, title) {
+    const filename = title
+        .replace(/[<>:"/\\|?*\u0000-\u001F]/g, "_")
+        .trim() || "My_Book";
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `${filename}.epub`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 10000);
+}
+
+
+// Handle the export button
+exportButton.addEventListener("click", async function () {
+    if (!currentBook || isExporting) {
+        return;
+    }
+
+    const previousEditor = coverEditor.hidden
+        ? "interior"
+        : "cover";
+
+    const book = currentBook;
+
+    isExporting = true;
+
+    exportButton.disabled = true;
+    exportButton.textContent = "Generating EPUB...";
+
+    exportStatus.textContent = "Preparing your book...";
+
+    chooseEpubButton.disabled = true;
+
+    try {
+        // The cover must be visible for html2canvas
+        switchEditor("cover");
+
+        exportStatus.textContent = "Generating cover image...";
+
+        const coverBlob = await generateCoverImage();
+
+        exportStatus.textContent = "Packaging your EPUB...";
+
+        const epubBlob = await exportEpub(
+            book,
+            coverBlob
+        );
+
+        downloadEpub(
+            epubBlob,
+            book.metadata.title
+        );
+
+        exportStatus.textContent =
+            "Your EPUB is ready! Check your downloads.";
+
+    } catch (error) {
+        console.error(error);
+
+        exportStatus.textContent =
+            `Export failed: ${error.message}`;
+
+    } finally {
+        switchEditor(previousEditor);
+
+        isExporting = false;
+
+        exportButton.disabled = !currentBook;
+        exportButton.textContent = "Download EPUB";
+
+        chooseEpubButton.disabled = false;
+    }
+});
