@@ -2,6 +2,10 @@
 
 A little personal project for customizing EPUB books because I wanted my novels to look pretty in Apple Books.
 
+**[Try EPUB Studio here!](https://xyxyxyyyx.github.io/epub-studio/)**
+
+Works on desktop and iPhone Safari - no installation needed.
+
 ## Features
 
 - EPUB 3 import and export
@@ -23,7 +27,9 @@ No backend, database, or API required.
 
 ## Project Status
 
-Functional MVP. Successfully tested with Apple Books on macOS. Mobile compatibility and further improvements are in progress.
+Functional MVP, deployed on December 24, 2026.
+
+Successfully tested on macOS and iPhone Safari, with exported books opening in Apple Books. Basic usage tests passed; broader compatibility and edge-case testing are planned.
 
 ## About
 
